@@ -31,6 +31,7 @@ import {
   FaUsersCog,
   FaGraduationCap,
   FaStore,
+  FaEnvelope,
 } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 
@@ -151,10 +152,10 @@ const Navbar = ({ onNavigate }: NavbarProps) => {
   /* ---------------------------------- Data ---------------------------------- */
 
   const trainingDev: DropdownItem[] = [
-    { label: 'React & Next.js', href: '/courses/ui-ux-design-training', icon: FaReact },
-    { label: 'MERN Stack', href: '/courses/mern-stack-training', icon: FaCubes },
+    { label: 'React & Next.js', href: '/courses/react-and-next-js-training', icon: FaReact },
+    { label: 'MERN Stack', href: '/courses/full-stack-mern-development', icon: FaCubes },
     { label: 'Laravel', href: '/courses/full-stack-laravel-development', icon: FaServer },
-    { label: 'WordPress', href: '/courses/wordpress-development', icon: FaWordpress },
+    { label: 'WordPress', href: '/courses/wordpress-theme-and-plugin-development', icon: FaWordpress },
   ];
 
   const trainingDesign: DropdownItem[] = [
@@ -240,18 +241,27 @@ const Navbar = ({ onNavigate }: NavbarProps) => {
         }`}
       >
         <div className="max-w-[1400px] mx-auto flex justify-between items-center h-full px-6">
-          <div className="flex gap-6 items-center">
+          <div className="flex gap-6 items-center text-[14px]">
             <span className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-red-400 rounded-full animate-ping" />
-              <span className="text-blue-100">Limited Seats Available</span>
+              <span className="text-blue-100 ">Limited Seats Available</span>
             </span>
 
             <a
               href="tel:0977-9851228383"
-              className="hidden sm:flex items-center gap-1.5 hover:text-blue-200 transition no-underline"
+              className="hidden sm:flex items-center text-[14px] gap-1.5 hover:text-blue-200 transition no-underline"
             >
               <FaPhoneAlt /> 9851228383
             </a>
+            
+<a
+        href="mailto:info@sangalotech.com"
+        className="hidden sm:flex items-center gap-1.5 text-[14px] hover:text-blue-200 transition no-underline"
+      >
+        <FaEnvelope />
+        info@sangalotech.com
+      </a>
+
           </div>
 
           <div className="flex gap-4 items-center">

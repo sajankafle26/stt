@@ -544,61 +544,84 @@ const CourseDetails = ({ course, onBack }: CourseDetailsProps) => {
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-32">
       {/* ===================== Enhanced Cinematic Hero ===================== */}
-      <header className="relative h-[420px] md:h-[560px] overflow-hidden">
-        <Image
-          src={heroImageSrc}
-          alt={course.title}
-          title={course.title}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          placeholder="blur"
-          blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjZWVlIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIvPjwvc3ZnPg=="
-        />
+   {/* ===================== Enhanced Cinematic Hero (Improved Readability) ===================== */}
+<header className="relative h-[420px] md:h-[300px] overflow-hidden">
+  <Image
+    src={heroImageSrc}
+    alt={course.title}
+    title={course.title}
+    fill
+    priority
+    sizes="100vw"
+    className="object-cover"
+    placeholder="blur"
+    blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSIjZWVlIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIvPjwvc3ZnPg=="
+  />
 
-        {/* Subtle top and bottom gradients */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/40 via-black/10 to-black/60" />
+  {/* Layer 1: Gentle global darken */}
+  <div className="absolute inset-0 pointer-events-none bg-black/30" />
 
-        {/* Content overlay */}
-        <div className="absolute inset-x-0 bottom-10 px-6">
-          <div className="max-w-[1400px] mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-black uppercase tracking-widest bg-white/90 text-slate-900 px-3 py-1.5 rounded-full">
-                    {course.category} Track
-                  </span>
-                  <span className="text-[10px] font-black uppercase tracking-widest bg-sangalo-900 text-white px-3 py-1.5 rounded-full">
-                    {course.module}
-                  </span>
-                  <span className="text-[10px] font-black uppercase tracking-widest bg-white/90 text-slate-900 px-3 py-1.5 rounded-full">
-                    {course.duration}
-                  </span>
-                </div>
+  {/* Layer 2: Vertical gradient for top/bottom clarity */}
+  <div
+    aria-hidden
+    className="absolute inset-0 pointer-events-none"
+    style={{
+      background:
+        "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.35) 100%)",
+    }}
+  />
 
-                <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.05]">
-                  {course.title}
-                </h1>
+  {/* Layer 3: Side-to-center soft fade to ensure center text area is clear */}
+  <div
+    aria-hidden
+    className="absolute inset-0 pointer-events-none"
+    style={{
+      background:
+        "linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.35) 100%)",
+    }}
+  />
 
-                <p className="text-white/80 text-base md:text-lg font-medium max-w-2xl">
-                  {course.description}
-                </p>
-              </div>
+  {/* Content overlay */}
+  <div className="absolute inset-x-0 bottom-10 px-6">
+    <div className="max-w-[1400px] mx-auto">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        {/* Text block wrapped with subtle blur + translucent card */}
+        <div className="space-y-4 backdrop-blur-[2px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-black uppercase tracking-widest bg-white/90 text-slate-900 px-3 py-1.5 rounded-full">
+              {course.category} Track
+            </span>
+            <span className="text-[10px] font-black uppercase tracking-widest bg-sangalo-900 text-white px-3 py-1.5 rounded-full">
+              {course.module}
+            </span>
+            <span className="text-[10px] font-black uppercase tracking-widest bg-white/90 text-slate-900 px-3 py-1.5 rounded-full">
+              {course.duration}
+            </span>
+          </div>
 
-              {/* Price Box */}
-              <div className="bg-white/90 backdrop-blur px-6 py-5 rounded-2xl border shadow-md self-start md:self-end">
-                <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">
-                  Program Fee
-                </div>
-                <div className="text-3xl font-black text-sangalo-900">
-                  Rs. {course.price?.toLocaleString("en-NP")}
-                </div>
-              </div>
-            </div>
+          <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.05] text-balance hero-text-shadow">
+            {course.title}
+          </h1>
+
+          <p className="text-white/90 text-base md:text-lg font-medium max-w-2xl hero-text-shadow">
+            {course.description}
+          </p>
+        </div>
+
+        {/* Price Box with slight elevation */}
+        <div className="bg-white/95 backdrop-blur px-6 py-5 rounded-2xl border shadow-md self-start md:self-end">
+          <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+            Program Fee
+          </div>
+          <div className="text-3xl font-black text-sangalo-900">
+            Rs. {course.price?.toLocaleString("en-NP")}
           </div>
         </div>
-      </header>
+      </div>
+    </div>
+  </div>
+</header>
+{/* =================== /Enhanced Cinematic Hero ====================== */}
       {/* =================== /Enhanced Cinematic Hero ====================== */}
 
       <div className="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-12 gap-16 mt-24">

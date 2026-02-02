@@ -24,16 +24,18 @@ function page() {
     <Programs/>
     <WhyJoin/>
     <VideoMarketplace/>
-    {/* <TechStack/> */}
-    {/* <StartupLab/>   */}
+    
+    <InternshipHub/>
+    <TechStack/>  
     {/* <Support/> */}
     <Products/>
-    
+     
      <Testimonials/>  
-   <InternshipHub/>
+   
   
     
     <Blog/>
+   
    <ContactForm/>
     <TrustedBy/>
     

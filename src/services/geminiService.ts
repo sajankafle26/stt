@@ -1,8 +1,10 @@
-import { GoogleGenAI } from "google-genai";
+
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
 
 export const getCourseRecommendation = async (userGoal: string) => {
   // Initialize GoogleGenAI using a named parameter and direct process.env.API_KEY access as required.
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenerativeAI({ apiKey: process.env.API_KEY });
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',

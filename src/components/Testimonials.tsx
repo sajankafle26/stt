@@ -19,9 +19,8 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "Hands-on labs and mentor code reviews helped me bridge theory to production. Landed a junior dev role within a month.",
     placement: "Junior Developer @Local Startup",
-    image:
-      "https://i.pravatar.cc/150?u=aarav",
-    // @ts-ignore (if your type doesn't define rating, remove this line)
+    image: "https://i.pravatar.cc/150?u=aarav",
+    // @ts-ignore
     rating: 5,
   },
   {
@@ -31,8 +30,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "From wireframes to dev-ready handoffs, the process was industry-aligned. My portfolio finally clicked for recruiters.",
     placement: "Product Designer (Internship) @Design Studio",
-    image:
-      "https://i.pravatar.cc/150?u=prerana",
+    image: "https://i.pravatar.cc/150?u=prerana",
     // @ts-ignore
     rating: 5,
   },
@@ -43,8 +41,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "Live campaigns and analytics reviews were the best part. I now run performance ads for three clients.",
     placement: "Performance Marketer @Freelance",
-    image:
-      "https://i.pravatar.cc/150?u=suman",
+    image: "https://i.pravatar.cc/150?u=suman",
     // @ts-ignore
     rating: 4.5,
   },
@@ -55,8 +52,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "Hardware + firmware + dashboards in one track. The lab access made it truly practical.",
     placement: "Embedded Intern @Electronics Co.",
-    image:
-      "https://i.pravatar.cc/150?u=nisha",
+    image: "https://i.pravatar.cc/150?u=nisha",
     // @ts-ignore
     rating: 5,
   },
@@ -67,8 +63,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "Tight feedback loops and real client briefs. I started freelancing with confidence.",
     placement: "Frontend Freelancer",
-    image:
-      "https://i.pravatar.cc/150?u=bibek",
+    image: "https://i.pravatar.cc/150?u=bibek",
     // @ts-ignore
     rating: 4.5,
   },
@@ -79,8 +74,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     quote:
       "Projects were grounded in real datasets. Interview prep support was a big plus.",
     placement: "Data Analyst Trainee @Finance Firm",
-    image:
-      "https://i.pravatar.cc/150?u=saraswati",
+    image: "https://i.pravatar.cc/150?u=saraswati",
     // @ts-ignore
     rating: 5,
   },
@@ -95,14 +89,41 @@ const Testimonials = () => {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
 
+  // ---------------- Background spotlight (throttled with rAF) ----------------
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const handleSectionMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const mx = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2) + "%";
+    const my = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2) + "%";
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      el.style.setProperty("--mx", mx);
+      el.style.setProperty("--my", my);
+    });
+  };
+
+  useEffect(() => {
+    // Cleanup rAF on unmount
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+  // --------------------------------------------------------------------------
+
   useEffect(() => {
     const fetchTestimonials = async () => {
       setLoading(true);
       setError(false);
       try {
         const data = await apiService.getTestimonials();
-        // Use API data or fallback
-        setTestimonials((data && data.length > 0 ? data : DEFAULT_TESTIMONIALS) as Testimonial[]);
+        setTestimonials(
+          ((data && data.length > 0 ? data : DEFAULT_TESTIMONIALS) as Testimonial[])
+        );
       } catch (e) {
         console.error("Testimonial Fetch Error:", e);
         setError(true);
@@ -121,7 +142,9 @@ const Testimonials = () => {
       if (i <= full) {
         stars.push(<i key={i} className="fa-solid fa-star text-xs text-yellow-500" />);
       } else if (i === full + 1 && half) {
-        stars.push(<i key={i} className="fa-solid fa-star-half-stroke text-xs text-yellow-500" />);
+        stars.push(
+          <i key={i} className="fa-solid fa-star-half-stroke text-xs text-yellow-500" />
+        );
       } else {
         stars.push(<i key={i} className="fa-regular fa-star text-xs text-slate-500" />);
       }
@@ -130,9 +153,21 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="py-24 bg-slate-900 px-6 relative overflow-hidden">
+    <section
+      id="testimonials"
+      ref={sectionRef}
+      onMouseMove={handleSectionMouseMove}
+      className="py-24 bg-slate-900 px-6 relative overflow-hidden"
+      // Spotlight driven by CSS variables --mx/--my with safe defaults
+      style={{
+        // Base subtle spot highlight over the dark bg; adjust size/alpha to taste
+        backgroundImage:
+          "radial-gradient(260px 260px at var(--mx, 50%) var(--my, 50%), rgba(59,130,246,0.16), rgba(59,130,246,0.06) 42%, rgba(0,0,0,0) 68%)",
+        backgroundBlendMode: "screen",
+      }}
+    >
       {/* Soft brand glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto relative z-10">
         {/* Header */}
@@ -144,7 +179,8 @@ const Testimonials = () => {
             What Our <span className="text-[#00548B]">Students</span> Say
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto font-medium">
-            Discover how Sangalo Tech has helped students across Nepal bridge the gap between education and employment.
+            Discover how Sangalo Tech has helped students across Nepal bridge the gap
+            between education and employment.
           </p>
         </div>
 
@@ -158,19 +194,19 @@ const Testimonials = () => {
               >
                 <div className="flex gap-2">
                   {[1, 2, 3, 4, 5].map((j) => (
-                    <div key={j} className="w-4 h-4 bg-slate-700 rounded-full"></div>
+                    <div key={j} className="w-4 h-4 bg-slate-700 rounded-full" />
                   ))}
                 </div>
                 <div className="space-y-3">
-                  <div className="h-4 bg-slate-700 rounded w-full"></div>
-                  <div className="h-4 bg-slate-700 rounded w-5/6"></div>
-                  <div className="h-4 bg-slate-700 rounded w-4/6"></div>
+                  <div className="h-4 bg-slate-700 rounded w-full" />
+                  <div className="h-4 bg-slate-700 rounded w-5/6" />
+                  <div className="h-4 bg-slate-700 rounded w-4/6" />
                 </div>
                 <div className="flex items-center gap-4 pt-6">
-                  <div className="w-14 h-14 bg-slate-700 rounded-2xl"></div>
+                  <div className="w-14 h-14 bg-slate-700 rounded-2xl" />
                   <div className="space-y-2 flex-1">
-                    <div className="h-4 bg-slate-700 rounded w-1/2"></div>
-                    <div className="h-3 bg-slate-700 rounded w-1/3"></div>
+                    <div className="h-4 bg-slate-700 rounded w-1/2" />
+                    <div className="h-3 bg-slate-700 rounded w-1/3" />
                   </div>
                 </div>
               </div>
@@ -178,7 +214,7 @@ const Testimonials = () => {
           </div>
         ) : error ? (
           <div className="text-center py-16 bg-white/5 rounded-[3rem] border border-white/10">
-            <i className="fa-solid fa-cloud-bolt text-4xl text-slate-500 mb-4 block"></i>
+            <i className="fa-solid fa-cloud-bolt text-4xl text-slate-500 mb-4 block" />
             <p className="text-slate-400 font-medium">
               We couldn't load the success stories right now.
             </p>
@@ -191,7 +227,7 @@ const Testimonials = () => {
           </div>
         ) : testimonials.length === 0 ? (
           <div className="text-center py-20 bg-white/5 rounded-[3rem] border border-dashed border-white/10">
-            <i className="fa-solid fa-comments text-4xl text-slate-700 mb-4 block"></i>
+            <i className="fa-solid fa-comments text-4xl text-slate-700 mb-4 block" />
             <p className="text-slate-500 font-medium italic">
               New student reviews are being moderated.
               <br />
@@ -231,7 +267,6 @@ const Testimonials = () => {
               }}
               pagination={{ clickable: true }}
               navigation={{
-                // Will be bound on init to the refs
                 prevEl: prevRef.current,
                 nextEl: nextRef.current,
               }}
@@ -241,7 +276,7 @@ const Testimonials = () => {
                 // @ts-ignore
                 swiper.params.navigation.nextEl = nextRef.current;
               }}
-              className="!pb-12" // give room for bullets
+              className="!pb-12"
             >
               {testimonials.map((testimonial) => {
                 const displayImg =
@@ -253,7 +288,15 @@ const Testimonials = () => {
 
                 return (
                   <SwiperSlide key={testimonial.id || (testimonial as any)._id}>
-                    <div className="glass-card p-10 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all duration-500 group relative flex flex-col h-full bg-white/5 backdrop-blur-xl shadow-2xl">
+                    <div
+                      className="glass-card p-10 rounded-[3rem] border border-white/5 hover:border-blue-500/30 transition-all duration-500 group relative flex flex-col h-full bg-white/5 backdrop-blur-xl shadow-2xl"
+                      // Optional: per-card subtle spotlight tied to section --mx/--my
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(180px 180px at var(--mx, 50%) var(--my, 50%), rgba(59,130,246,0.10), rgba(59,130,246,0.04) 45%, rgba(0,0,0,0) 70%)",
+                        backgroundBlendMode: "screen",
+                      }}
+                    >
                       <div className="absolute top-8 right-10 text-6xl text-blue-500/10 group-hover:text-blue-500/20 transition-colors">
                         <i className="fa-solid fa-quote-right" />
                       </div>
